@@ -13,6 +13,7 @@ tr {
 td {
     width: 25vw;
     border: 1px solid #4e494d;
+    color: #fff;
 }
 
 #inputBox {
@@ -26,6 +27,7 @@ td {
 
 .digitButton {
     background-color: #807e80;
+    color: #fff;
 }
 
 .operatorButton {
