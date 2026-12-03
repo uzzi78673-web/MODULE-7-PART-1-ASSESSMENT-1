@@ -1,53 +1,99 @@
-<html>
-     <head>
-         <link> rel="stylesheet" type="text/css" href="style.css">
-     <head>
-      <body>
-          <table border="1">
-              <tr>
-                  <td> colspan="4">
-                       <input type="text" id="inputBox' value='6'/>
-                    <td> 
-              <tr>
-              <tr>
-                  <td onclick="digitBtnPressed(7)">7</td>
-                  <td onclick="digitBtnPressed(8)">8</td>
-                  <td onclick="digitBtnPressed(9)">9</td>
-                  <td onclick="digitBtnPressed(x)">x</td>
-              </tr>
-              <tr>
-                  <td>4</td>
-                  <td>5</td>
-                  <td>6</td>
-                  <td>-</td>
-              </tr>
-              <tr>
-                   <td>1</td> 
-                   <td>2</td>
-                   <td>3</td>
-                   <td>+</td>
-              </tr>
-              <tr>
-                   <td colspan="2">0</td>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <table border="1">
+      <tr>
+        <td colspan="4">
+          <input type="text" id="inputBox" value="0" readonly />
+        </td>
+      </tr>
+      <tr>
+        <td onclick="digitBtnPressed(7)">7</td>
+        <td onclick="digitBtnPressed(8)">8</td>
+        <td onclick="digitBtnPressed(9)">9</td>
+        <td onclick="operatorBtnPressed('*')">x</td>
+      </tr>
+      <tr>
+        <td onclick="digitBtnPressed(4)">4</td>
+        <td onclick="digitBtnPressed(5)">5</td>
+        <td onclick="digitBtnPressed(6)">6</td>
+        <td onclick="operatorBtnPressed('-')">-</td>
+      </tr>
+      <tr>
+        <td onclick="digitBtnPressed(1)">1</td>
+        <td onclick="digitBtnPressed(2)">2</td>
+        <td onclick="digitBtnPressed(3)">3</td>
+        <td onclick="operatorBtnPressed('+')">+</td>
+      </tr>
+      <tr>
+        <td colspan="2" onclick="digitBtnPressed(0)">0</td>
+        <td onclick="btnACPressed()">AC</td>
+        <td onclick="operatorBtnPressed('/')">/</td>
+      </tr>
+      <tr>
+        <td colspan="4" onclick="equalsBtnPressed()">=</td>
+      </tr>
+    </table>
 
-                   <td>AC</td>
-                   <td>/</td>
-              </tr>
-              <tr> 
-                   <td colspan="4">=</td>td>
-              </tr>
-          </table>
+    <script>
+      var newLine = true;
+      var value1;
+      var currentOperator;
 
-          <script>
-              function digitBtnPressed(button){
-                   var currentValue =  document.getElementByID("inputBox").value;
-                   document.getElementByID("inputBox").value = currentValue + button;
-              }
+      function digitBtnPressed(button) {
+        if (newLine) {
+          document.getElementById("inputBox").value = button;
+          newLine = false;
+        } else {
+          var currentValue = document.getElementById("inputBox").value;
+          document.getElementById("inputBox").value = currentValue + button;
+        }
+      }
 
-          </script>
+      function btnACPressed() {
+        document.getElementById("inputBox").value = 0;
+        newLine = true;
+      }
 
-      </body>
-  </html>
-          
+      function operatorBtnPressed(operator) {
+        currentOperator = operator;
+        value1 = parseFloat(document.getElementById("inputBox").value);
+        newLine = true;
+      }
+
+      function equalsBtnPressed() {
+        var value2 = parseFloat(document.getElementById("inputBox").value);
+        var finalTotal;
+
+        switch (currentOperator) {
+          case "+":
+            finalTotal = value1 + value2;
+            break;
+          case "-":
+            finalTotal = value1 - value2;
+            break;
+          case "/":
+            finalTotal = value2 === 0 ? "Error" : value1 / value2;
+            break;
+          case "*":
+            finalTotal = value1 * value2;
+            break;
+          default:
+            finalTotal = value2;
+        }
+
+        document.getElementById("inputBox").value = finalTotal;
+        value1 = 0;
+        newLine = true;
+      }
+    </script>
+  </body>
+</html>
                    
                          
